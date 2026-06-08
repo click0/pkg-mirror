@@ -163,7 +163,8 @@ cleanup_repo()
 	# at least 1/3 of files is obsolete
 	[ $((3*CURRENT_NFILES)) -gt $((TARGET_NFILES)) ] || return 0
 
-	echo -e "\n\n!!! Cleanup is needed: current_files=${CURRENT_NFILES}, target_files=${TARGET_NFILES}\n";
+	printf '\n\n!!! Cleanup is needed: current_files=%s, target_files=%s\n\n' \
+		"${CURRENT_NFILES}" "${TARGET_NFILES}"
 
 	CDIR=$(pwd)
 	cd "$1"
