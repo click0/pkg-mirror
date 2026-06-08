@@ -141,7 +141,7 @@ hardlink_hashed()
 #
 # Description: Cleans up obsolete files from a package repository by comparing current files with
 #              the target repository state. This function performs a full repository recreation
-#              when more than 1/3 of files are obsolete (older than 14 days).
+#              when more than 1/3 of files are obsolete (older than 1 month).
 # Parameters:
 #   $1 - Path to the local repository directory to clean (e.g., "/pkgmirror/pkg.freebsd.org/FreeBSD:14:amd64/quarterly")
 #   $2 - Path to the skeleton repository directory used as template (e.g., "/pkgmirror/skel/pkg.freebsd.org/FreeBSD:14:amd64/quarterly")
@@ -157,7 +157,7 @@ cleanup_repo()
 	TARGET_NFILES=$(pkg rquery -U -r "repo" '%n' | wc -l)
 	[ $((TARGET_NFILES)) -gt 100 ] || return 0;
 
-	CURRENT_NFILES=$(find "$1" -not -type d -and -not -newerat '14 days ago' | wc -l)
+	CURRENT_NFILES=$(find "$1" -not -type d -and -not -newerat '1 month ago' | wc -l)
 	[ $((CURRENT_NFILES)) -gt 100 ] || return 0;
 
 	# at least 1/3 of files is obsolete
@@ -178,7 +178,7 @@ cleanup_repo()
 	# now scan new repo for obsolete files located in the real repo
 	# broken symlinks will be deleted by hardlink_hashed
 	deleted=0
-	for item in `find ./ -not -type d -and -not -newerat '14 days ago'`; do
+	for item in `find ./ -not -type d -and -not -newerat '1 month ago'`; do
 		if [ -r "${NREPODIR}/${item}" ]; then continue; fi
 		deleted=$((deleted+1))
 		rm "${item}"
