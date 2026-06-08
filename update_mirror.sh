@@ -25,7 +25,9 @@ set -- $1
 IFS="${OIFS}"
 
 ZFSROOT="pkgmirror/$1"
-SKELREPODIR="/pkgmirror/skel/${REPOURL}"
+# Derive skel root from the ZFS pool name to avoid hardcoding an absolute path
+ZFSPOOL="${ZFSROOT%%/*}"
+SKELREPODIR="/${ZFSPOOL}/skel/${REPOURL}"
 export ABI=$2
 REPO=$3
 REPOLOCALROOT="/${ZFSROOT}/${ABI}/${REPO}"
